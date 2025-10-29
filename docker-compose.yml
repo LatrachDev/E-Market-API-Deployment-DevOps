@@ -1,0 +1,12 @@
+services:
+  api:
+    build: .
+    container_name: e_market_api
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env.development
+    restart: unless-stopped
+    volumes:
+      - .:/app
+      - /app/node_modules
